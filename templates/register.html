@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}registeration page {% endblock %}
+
+{% block heading %}Hola Amigo {% endblock %}
+
+{% block content %}
+
+<form method="post" action="http://127.0.0.1:5000/register" novalidate>
+        {{ form.hidden_tag() }}
+        {{ form.username.label }} {{ form.username() }}<br><br>
+        {% if form.username.errors %}
+        <ul>
+            {% for error in form.username.errors %}
+            <li style="color: red;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {{ form.mobile.label }} {{ form.mobile() }}<br><br>
+        {% if form.mobile.errors %}
+        <ul>
+            {% for error in form.mobile.errors %}
+            <li style="color: red;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {{ form.email.label }} {{ form.email() }}<br><br>
+        {% if form.email.errors %}
+        <ul>
+            {% for error in form.email.errors %}
+            <li style="color: red;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% if form.password.errors %}
+        <ul>
+            {% for error in form.password.errors %}
+            <li style="color: red;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {{ form.password.label }} {{ form.password() }}<br><br>
+        {{ form.submit() }}
+    </form>
+
+{% endblock %}

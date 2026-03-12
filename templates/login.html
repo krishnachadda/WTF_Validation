@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Login Page{% endblock %}
+
+{% block heading %}Welcome to the Login page !{% endblock %}
+
+{% block content %}
+
+ <form method="post" action="/login" >
+    {{ login_form.hidden_tag() }}
+        {{ login_form.email.label }} {{ login_form.email() }}<br><br>
+        {% if login_form.email.errors %}
+        <ul>
+            {% for error in login_form.email.errors %}
+            <li style="color: red;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {{ login_form.password.label }} {{ login_form.password() }}<br><br>
+        {% if login_form.password.errors %}
+        <ul>
+            {% for error in login_form.password.errors %}
+            <li style="color: red;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {{ login_form.login() }}
+</form>
+
+{% endblock %}
